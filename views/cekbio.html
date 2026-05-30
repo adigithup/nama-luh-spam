@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cek Bio - ADI FIX MERAH V12</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🔴</span><span class="logo-text">ADI FIX V12</span></div>
+    <ul class="sidebar-menu">
+      <li><a href="/">🏠 Dashboard</a></li>
+      <li><a href="/whatsapp">📱 WhatsApp</a></li>
+      <li class="active"><a href="/cekbio">🔍 Cek Bio</a></li>
+      <li><a href="/ceknomor">📞 Cek Nomor</a></li>
+      <li><a href="/cekrepe">⭐ Cek Repe</a></li>
+      <li><a href="/banding">📩 Banding</a></li>
+      <li><a href="/history">📋 History</a></li>
+      <li><a href="/settings">⚙️ Settings</a></li>
+    </ul>
+    <div class="sidebar-bottom"><button onclick="logout()" class="btn-logout">🚪 Logout</button></div>
+  </nav>
+  <main class="main-content">
+    <div class="page-header"><h1>🔍 Cek Bio WhatsApp</h1><p>Periksa bio, status, dan info nomor WhatsApp</p></div>
+    <div class="card mb-4">
+      <div class="card-header"><h2>📋 Panduan Penggunaan</h2></div>
+      <div class="card-body">
+        <div class="guide-grid">
+          <div class="guide-item">
+            <h4>Cara 1: Input Manual (Telegram Bot)</h4>
+            <div class="code-block">/cekbio 628xxx 628yyy 628zzz</div>
+            <p class="text-muted">Maksimal 200 nomor sekaligus</p>
+          </div>
+          <div class="guide-item">
+            <h4>Cara 2: Upload File (Telegram Bot)</h4>
+            <p>1. Kirim file TXT/CSV/XLSX ke bot</p>
+            <p>2. Reply file dengan perintah:</p>
+            <div class="code-block">/cekbiofile</div>
+            <p class="text-muted">Maksimal 300 nomor dari file</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card mb-4">
+      <div class="card-header"><h2>📊 Info Hasil Cek Bio</h2></div>
+      <div class="card-body">
+        <div class="result-info">
+          <div class="result-item"><span class="badge badge-success">✅ Dengan Bio</span><p>Nomor terdaftar dan memiliki bio/status</p></div>
+          <div class="result-item"><span class="badge badge-warning">📵 Tanpa Bio</span><p>Nomor terdaftar tapi tidak ada bio (privat)</p></div>
+          <div class="result-item"><span class="badge badge-danger">🚫 Tidak Terdaftar</span><p>Nomor tidak ada di WhatsApp</p></div>
+          <div class="result-item"><span class="badge badge-info">🏢 Meta Business</span><p>Nomor terdaftar sebagai akun bisnis</p></div>
+        </div>
+        <div class="alert alert-info mt-3">
+          <strong>Persentase Anti Jam:</strong> Semakin tinggi persentase, semakin kecil kemungkinan nomor spam/jam. Dihitung berdasarkan umur bio, tipe akun, dan pola nomor.
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>📁 Format File yang Didukung</h2></div>
+      <div class="card-body">
+        <table class="table">
+          <thead><tr><th>Format</th><th>Ekstensi</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td>Text File</td><td><code>.txt</code></td><td>Satu nomor per baris</td></tr>
+            <tr><td>CSV File</td><td><code>.csv</code></td><td>Nomor di kolom mana saja</td></tr>
+            <tr><td>Excel File</td><td><code>.xlsx</code></td><td>Nomor di sheet/kolom mana saja</td></tr>
+          </tbody>
+        </table>
+        <div class="alert alert-warning mt-3">Format nomor yang diterima: 628xxx, 08xxx, atau 8xxx — akan otomatis dikonversi ke format internasional.</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>async function logout() { await fetch('/api/logout', { method: 'POST' }); window.location.href = '/login'; }</script>
+</body></html>

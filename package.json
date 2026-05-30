@@ -1,0 +1,32 @@
+{
+  "name": "adi-fix-merah-webset",
+  "version": "12.0.0",
+  "description": "ADI FIX MERAH WEBSET V12 - Telegram Bot + WhatsApp Multi-Session + Web Dashboard",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "bot": "node app.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.18",
+    "axios": "^1.7.9",
+    "bcryptjs": "^2.4.3",
+    "connect-session-file-store": "^1.5.0",
+    "csv-parser": "^3.2.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "express-fileupload": "^1.5.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.16",
+    "pino": "^9.5.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1",
+    "telegraf": "^4.16.3",
+    "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

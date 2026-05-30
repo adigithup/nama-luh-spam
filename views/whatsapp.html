@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp - ADI FIX MERAH V12</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🔴</span><span class="logo-text">ADI FIX V12</span></div>
+    <ul class="sidebar-menu">
+      <li><a href="/">🏠 Dashboard</a></li>
+      <li class="active"><a href="/whatsapp">📱 WhatsApp</a></li>
+      <li><a href="/cekbio">🔍 Cek Bio</a></li>
+      <li><a href="/ceknomor">📞 Cek Nomor</a></li>
+      <li><a href="/cekrepe">⭐ Cek Repe</a></li>
+      <li><a href="/banding">📩 Banding</a></li>
+      <li><a href="/history">📋 History</a></li>
+      <li><a href="/settings">⚙️ Settings</a></li>
+    </ul>
+    <div class="sidebar-bottom"><button onclick="logout()" class="btn-logout">🚪 Logout</button></div>
+  </nav>
+  <main class="main-content">
+    <div class="page-header"><h1>📱 WhatsApp Multi-Session</h1><p>Kelola sesi WhatsApp Anda</p></div>
+    <div class="card mb-4">
+      <div class="card-header"><h2>📊 Info Sesi WhatsApp</h2></div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-item"><label>Status</label><span id="waStatus" class="badge badge-danger">Tidak Terhubung</span></div>
+          <div class="info-item"><label>Nomor WA</label><span id="waNomor">-</span></div>
+          <div class="info-item"><label>Nama</label><span id="waNama">-</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card mb-4">
+      <div class="card-header"><h2>🔗 Hubungkan WhatsApp</h2></div>
+      <div class="card-body">
+        <p class="text-muted mb-3">Untuk menggunakan fitur cek nomor, Anda perlu menghubungkan WhatsApp via <strong>Telegram Bot</strong>. Gunakan perintah berikut di Telegram:</p>
+        <div class="code-block">/start → WA Saya → Hubungkan via QR</div>
+        <p class="text-muted mt-2">atau untuk pairing code:</p>
+        <div class="code-block">/getpairing 628xxxxxxxxxx</div>
+        <div class="alert alert-info mt-3">ℹ️ Multi-session: Setiap user Telegram bisa menghubungkan WhatsApp masing-masing. Sesi tersimpan otomatis.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>📋 Perintah WhatsApp (Telegram Bot)</h2></div>
+      <div class="card-body">
+        <table class="table">
+          <thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><code>/start</code></td><td>Menu utama bot</td></tr>
+            <tr><td><code>/getqr</code></td><td>Dapatkan QR Code (owner)</td></tr>
+            <tr><td><code>/getpairing 628xxx</code></td><td>Dapatkan Pairing Code</td></tr>
+            <tr><td><code>/wastatus</code></td><td>Status semua sesi WA (admin)</td></tr>
+            <tr><td><code>/cekbio 628xxx</code></td><td>Cek bio nomor WA</td></tr>
+            <tr><td><code>/cekbiofile</code></td><td>Cek bio dari file TXT/CSV/XLSX</td></tr>
+            <tr><td><code>/ceknomorterdaftar 628xxx</code></td><td>Cek apakah nomor terdaftar</td></tr>
+            <tr><td><code>/cekrange 628 001 050</code></td><td>Cek range nomor</td></tr>
+            <tr><td><code>/cekrepe 628xxx</code></td><td>Cek nomor repe</td></tr>
+            <tr><td><code>/banding 628xxx</code></td><td>Banding nomor WA</td></tr>
+            <tr><td><code>/fix 628xxx</code></td><td>Fix nomor WA via email</td></tr>
+            <tr><td><code>/setdelay 1000</code></td><td>Atur delay (300-5000ms)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+async function logout() { await fetch('/api/logout', { method: 'POST' }); window.location.href = '/login'; }
+</script>
+</body></html>

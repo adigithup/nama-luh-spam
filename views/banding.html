@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banding - ADI FIX MERAH V12</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🔴</span><span class="logo-text">ADI FIX V12</span></div>
+    <ul class="sidebar-menu">
+      <li><a href="/">🏠 Dashboard</a></li>
+      <li><a href="/whatsapp">📱 WhatsApp</a></li>
+      <li><a href="/cekbio">🔍 Cek Bio</a></li>
+      <li><a href="/ceknomor">📞 Cek Nomor</a></li>
+      <li><a href="/cekrepe">⭐ Cek Repe</a></li>
+      <li class="active"><a href="/banding">📩 Banding</a></li>
+      <li><a href="/history">📋 History</a></li>
+      <li><a href="/settings">⚙️ Settings</a></li>
+    </ul>
+    <div class="sidebar-bottom"><button onclick="logout()" class="btn-logout">🚪 Logout</button></div>
+  </nav>
+  <main class="main-content">
+    <div class="page-header"><h1>📩 Banding & Fix WhatsApp</h1><p>Generate pesan banding dan kirim ke WhatsApp Support</p></div>
+    <div class="card mb-4">
+      <div class="card-header"><h2>📋 Cara Banding (Telegram Bot)</h2></div>
+      <div class="card-body">
+        <div class="code-block">/banding 628xxxxxxxxxx</div>
+        <p class="text-muted mt-2">Bot akan generate pesan banding dalam berbagai bahasa (Indonesia, Inggris, Arab, Korea, dll)</p>
+      </div>
+    </div>
+    <div class="card mb-4">
+      <div class="card-header"><h2>🛠 Fix via Email (Telegram Bot)</h2></div>
+      <div class="card-body">
+        <div class="code-block">/fix 628xxxxxxxxxx</div>
+        <p class="text-muted mt-2">Bot akan mengirim email ke WhatsApp Support menggunakan template yang sudah diatur admin.<br>Setiap user mendapat limit <strong>10 kali</strong> per akun.</p>
+        <div class="alert alert-warning mt-3">⚠️ Pastikan admin telah mengatur MT (Mail Template) dan email SMTP aktif sebelum menggunakan fitur ini.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>📧 Email WhatsApp Support</h2></div>
+      <div class="card-body">
+        <div class="code-block">android@support.whatsapp.com</div>
+        <p class="text-muted mt-2">Ini adalah email resmi WhatsApp untuk banding. Gunakan pesan yang dihasilkan bot untuk meningkatkan peluang keberhasilan.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script>async function logout() { await fetch('/api/logout', { method: 'POST' }); window.location.href = '/login'; }</script>
+</body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cek Nomor - ADI FIX MERAH V12</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🔴</span><span class="logo-text">ADI FIX V12</span></div>
+    <ul class="sidebar-menu">
+      <li><a href="/">🏠 Dashboard</a></li>
+      <li><a href="/whatsapp">📱 WhatsApp</a></li>
+      <li><a href="/cekbio">🔍 Cek Bio</a></li>
+      <li class="active"><a href="/ceknomor">📞 Cek Nomor</a></li>
+      <li><a href="/cekrepe">⭐ Cek Repe</a></li>
+      <li><a href="/banding">📩 Banding</a></li>
+      <li><a href="/history">📋 History</a></li>
+      <li><a href="/settings">⚙️ Settings</a></li>
+    </ul>
+    <div class="sidebar-bottom"><button onclick="logout()" class="btn-logout">🚪 Logout</button></div>
+  </nav>
+  <main class="main-content">
+    <div class="page-header"><h1>📞 Cek Nomor Terdaftar</h1><p>Periksa apakah nomor terdaftar di WhatsApp</p></div>
+    <div class="card mb-4">
+      <div class="card-header"><h2>📋 Cara Penggunaan</h2></div>
+      <div class="card-body">
+        <div class="guide-grid">
+          <div class="guide-item">
+            <h4>Cek Nomor (Telegram Bot)</h4>
+            <div class="code-block">/ceknomorterdaftar 628xxx 628yyy 628zzz</div>
+            <p class="text-muted">Maksimal 300 nomor sekaligus</p>
+          </div>
+          <div class="guide-item">
+            <h4>Cek Range Nomor (Telegram Bot)</h4>
+            <div class="code-block">/cekrange 628 0001 0100</div>
+            <p class="text-muted">Maksimal 300 nomor per range</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>📊 Hasil yang Didapat</h2></div>
+      <div class="card-body">
+        <div class="result-info">
+          <div class="result-item"><span class="badge badge-success">✅ Terdaftar</span><p>Nomor aktif di WhatsApp</p></div>
+          <div class="result-item"><span class="badge badge-danger">❌ Tidak Terdaftar</span><p>Nomor tidak ada di WhatsApp</p></div>
+        </div>
+        <div class="alert alert-info mt-3">Hasil akan dikirim sebagai file TXT ke chat Telegram Anda.</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>async function logout() { await fetch('/api/logout', { method: 'POST' }); window.location.href = '/login'; }</script>
+</body></html>

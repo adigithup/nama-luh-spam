@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - ADI FIX MERAH V12</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+<div class="auth-container">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-icon">🔴</div>
+      <h1>ADI FIX MERAH</h1>
+      <p>WEBSET V12 - Multi Session WhatsApp</p>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Masukkan username" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Masukkan password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" id="loginBtn">🔐 Login</button>
+      <div id="loginError" class="alert alert-error" style="display:none"></div>
+    </form>
+    <div class="auth-footer">
+      <p>Belum punya akun? <a href="/register">Daftar di sini</a></p>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginError');
+  btn.textContent = '⏳ Loading...'; btn.disabled = true;
+  err.style.display = 'none';
+  try {
+    const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: document.getElementById('username').value, password: document.getElementById('password').value }) });
+    const data = await res.json();
+    if (data.success) { window.location.href = data.redirect || '/'; }
+    else { err.textContent = data.message; err.style.display = 'block'; btn.textContent = '🔐 Login'; btn.disabled = false; }
+  } catch { err.textContent = 'Koneksi error'; err.style.display = 'block'; btn.textContent = '🔐 Login'; btn.disabled = false; }
+});
+</script>
+</body></html>

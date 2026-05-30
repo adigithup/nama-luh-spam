@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History - ADI FIX MERAH V12</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🔴</span><span class="logo-text">ADI FIX V12</span></div>
+    <ul class="sidebar-menu">
+      <li><a href="/">🏠 Dashboard</a></li>
+      <li><a href="/whatsapp">📱 WhatsApp</a></li>
+      <li><a href="/cekbio">🔍 Cek Bio</a></li>
+      <li><a href="/ceknomor">📞 Cek Nomor</a></li>
+      <li><a href="/cekrepe">⭐ Cek Repe</a></li>
+      <li><a href="/banding">📩 Banding</a></li>
+      <li class="active"><a href="/history">📋 History</a></li>
+      <li><a href="/settings">⚙️ Settings</a></li>
+    </ul>
+    <div class="sidebar-bottom"><button onclick="logout()" class="btn-logout">🚪 Logout</button></div>
+  </nav>
+  <main class="main-content">
+    <div class="page-header">
+      <h1>📋 Riwayat Aktivitas</h1>
+      <div class="page-actions">
+        <a href="/api/export/history" class="btn btn-success">⬇️ Export CSV</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>📊 History Penggunaan</h2></div>
+      <div class="card-body">
+        <div id="historyTable"><p class="text-muted text-center">Memuat data...</p></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+let currentPage = 1;
+async function loadHistory(page = 1) {
+  const res = await fetch(`/api/history?page=${page}&limit=20`);
+  const d = await res.json();
+  if (!d.data || d.data.length === 0) { document.getElementById('historyTable').innerHTML = '<p class="text-muted text-center">Belum ada history.</p>'; return; }
+  let html = '<table class="table"><thead><tr><th>ID</th><th>User ID</th><th>Perintah</th><th>Nomor</th><th>Waktu</th></tr></thead><tbody>';
+  d.data.forEach(h => {
+    html += `<tr><td>${h.id}</td><td>${h.user_id || '-'}</td><td><code>${h.command || '-'}</code></td><td>${h.number_fixed || '-'}</td><td>${h.timestamp ? new Date(h.timestamp).toLocaleString('id-ID') : '-'}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('historyTable').innerHTML = html;
+  const totalPages = Math.ceil(d.total / d.limit);
+  let pag = '';
+  if (currentPage > 1) pag += `<button onclick="loadHistory(${currentPage-1})" class="btn btn-sm">◀ Prev</button>`;
+  pag += `<span class="page-info">Hal ${currentPage} / ${totalPages} (${d.total} total)</span>`;
+  if (currentPage < totalPages) pag += `<button onclick="loadHistory(${currentPage+1})" class="btn btn-sm">Next ▶</button>`;
+  document.getElementById('pagination').innerHTML = pag;
+  currentPage = page;
+}
+async function logout() { await fetch('/api/logout', { method: 'POST' }); window.location.href = '/login'; }
+loadHistory();
+</script>
+</body></html>

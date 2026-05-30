@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - ADI FIX MERAH V12</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🔴</span><span class="logo-text">ADI FIX V12</span></div>
+    <ul class="sidebar-menu">
+      <li class="active"><a href="/"><span>🏠</span> Dashboard</a></li>
+      <li><a href="/whatsapp"><span>📱</span> WhatsApp</a></li>
+      <li><a href="/cekbio"><span>🔍</span> Cek Bio</a></li>
+      <li><a href="/ceknomor"><span>📞</span> Cek Nomor</a></li>
+      <li><a href="/cekrepe"><span>⭐</span> Cek Repe</a></li>
+      <li><a href="/banding"><span>📩</span> Banding</a></li>
+      <li><a href="/history"><span>📋</span> History</a></li>
+      <li><a href="/settings"><span>⚙️</span> Settings</a></li>
+    </ul>
+    <div class="sidebar-bottom"><button onclick="logout()" class="btn-logout">🚪 Logout</button></div>
+  </nav>
+  <main class="main-content">
+    <div class="page-header">
+      <h1>📊 Dashboard</h1>
+      <p>ADI FIX MERAH WEBSET V12 - Multi-Session WhatsApp</p>
+    </div>
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-info"><h3 id="totalUsers">-</h3><p>Total Users</p></div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-info"><h3 id="allowedUsers">-</h3><p>Allowed Users</p></div></div>
+      <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-info"><h3 id="premiumUsers">-</h3><p>Premium Users</p></div></div>
+      <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-info"><h3 id="totalHistory">-</h3><p>Total History</p></div></div>
+      <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-info"><h3 id="todayActivity">-</h3><p>Aktivitas Hari Ini</p></div></div>
+    </div>
+    <div class="dashboard-grid">
+      <div class="card">
+        <div class="card-header"><h2>🚀 Fitur Aktif</h2></div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>✅ Multi-Session WhatsApp</li><li>✅ QR Code & Pairing Code Login</li>
+            <li>✅ Cek Bio Massal (200 nomor)</li><li>✅ Cek Bio dari File TXT/CSV/XLSX</li>
+            <li>✅ Cek Nomor Terdaftar (300 nomor)</li><li>✅ Cek Range Nomor</li>
+            <li>✅ Cek Repe Number</li><li>✅ Banding & Fix WhatsApp</li>
+            <li>✅ Export Hasil TXT/CSV/XLSX</li><li>✅ Auto Reconnect WhatsApp</li>
+            <li>✅ Cooldown System</li><li>✅ Admin Panel Telegram</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>📋 Aktivitas Terakhir</h2></div>
+        <div class="card-body" id="recentActivity"><p class="text-muted">Memuat...</p></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+async function loadStats() {
+  try {
+    const res = await fetch('/api/stats'), d = await res.json();
+    document.getElementById('totalUsers').textContent = d.totalUsers;
+    document.getElementById('allowedUsers').textContent = d.allowedUsers;
+    document.getElementById('premiumUsers').textContent = d.premiumUsers;
+    document.getElementById('totalHistory').textContent = d.totalHistory;
+    document.getElementById('todayActivity').textContent = d.todayActivity;
+    if (d.lastActivity) {
+      document.getElementById('recentActivity').innerHTML = `<div class="activity-item"><strong>${d.lastActivity.command || '-'}</strong><br><small>${d.lastActivity.timestamp ? new Date(d.lastActivity.timestamp).toLocaleString('id-ID') : ''}</small></div>`;
+    }
+  } catch(e) { console.error(e); }
+}
+async function logout() {
+  await fetch('/api/logout', { method: 'POST' });
+  window.location.href = '/login';
+}
+loadStats();
+setInterval(loadStats, 30000);
+</script>
+</body></html>
